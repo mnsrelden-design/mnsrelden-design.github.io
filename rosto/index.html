@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a030b">
 <title>Rosto | المنيو</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Lal;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');font-display:swap}
@@ -445,6 +448,9 @@ $('#call').href = 'tel:' + SHOP.phone;
 $('#addr').textContent = '📍 ' + SHOP.address; $('#fb').href = SHOP.facebook; $('#fb').textContent = 'Facebook · ' + SHOP.fbName;
 history.replaceState({ v: 'home' }, '');
 requestAnimationFrame(() => layout()); renderFab();
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
